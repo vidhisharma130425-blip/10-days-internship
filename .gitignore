@@ -4,3 +4,4 @@ employees.json
 **/employees.json
 __pycache__/
 *.pyc
+**/.venv/

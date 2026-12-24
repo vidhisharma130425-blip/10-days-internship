@@ -1,0 +1,67 @@
+FACILITY DATA ANALYSIS REPORT
+=======================================================
+
+1. DATASET OVERVIEW
+Total Facilities: 5000
+Total Columns: 9
+
+2. DESCRIPTIVE STATISTICS
+       cleanliness_score   odor_score     footfall   complaints
+count        5000.000000  5000.000000  5000.000000  5000.000000
+mean            6.500200     4.333800  3997.075000     5.829600
+std             1.708503     2.560486  2385.858045     4.447889
+min             3.000000     1.000000   280.000000     0.000000
+25%             5.000000     2.000000  2030.000000     2.000000
+50%             6.500000     4.500000  3590.000000     4.500000
+75%             8.000000     7.000000  5850.000000     9.000000
+max            10.000000     9.000000  9210.000000    15.000000
+
+3. LOCATION-WISE ANALYSIS
+          cleanliness_score  odor_score  complaints  footfall
+location                                                     
+Akola                   8.0         2.0        2.00   4505.67
+Amravati                6.0         5.0        5.00   2387.66
+Mumbai                  7.0         3.0        4.00   5050.04
+Nagpur                  9.0         1.0        1.00   4770.22
+Nashik                  5.0         7.0        8.99   2350.11
+Pune                    4.0         8.0       13.99   4920.08
+
+4. WASTE LEVEL DISTRIBUTION
+waste_level
+Low       1667
+Medium    1667
+High      1666
+
+5. WATER AVAILABILITY
+water_availability
+Yes    3334
+No     1666
+Water Availability: 66.68%
+
+
+6. CORRELATION ANALYSIS
+                   cleanliness_score  odor_score  footfall  complaints
+cleanliness_score               1.00       -0.99      0.17       -0.95
+odor_score                     -0.99        1.00     -0.20        0.96
+footfall                        0.17       -0.20      1.00       -0.06
+complaints                     -0.95        0.96     -0.06        1.00
+
+7. OUTLIER DETECTION (IQR METHOD)
+           Column     Q1     Q3    IQR  Lower Limit  Upper Limit  Outliers Found
+cleanliness_score    5.0    8.0    3.0          0.5         12.5               0
+       odor_score    2.0    7.0    5.0         -5.5         14.5               0
+         footfall 2030.0 5850.0 3820.0      -3700.0      11580.0               0
+       complaints    2.0    9.0    7.0         -8.5         19.5               0
+
+Total unique records containing outliers: 0
+Outlier records saved in: outlier_records.csv
+
+
+8. DATA INSIGHTS
+1. Average cleanliness score: 6.50
+2. Highest cleanliness: Nagpur
+3. Lowest cleanliness: Pune
+4. Most common waste level: Low
+5. Average complaints: 5.83
+6. Water availability: 66.68%
+7. Records containing outliers: 0
