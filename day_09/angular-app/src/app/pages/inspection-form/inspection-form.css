@@ -1,0 +1,115 @@
+.inspection-page {
+  max-width: 800px;
+  margin: 0 auto;
+}
+
+.page-heading {
+  margin-bottom: 25px;
+}
+
+.page-heading h1 {
+  margin: 0 0 8px;
+  color: #344b70;
+  font-size: 28px;
+}
+
+.page-heading p {
+  margin: 0;
+  color: #8995a7;
+  font-size: 14px;
+}
+
+.inspection-form {
+  padding: 30px;
+  background: #ffffff;
+  border: 1px solid #e5eaf1;
+  border-radius: 14px;
+  box-shadow: 0 4px 15px rgba(40, 60, 90, 0.05);
+}
+
+.form-group {
+  margin-bottom: 22px;
+}
+
+.form-group label {
+  display: block;
+  margin-bottom: 9px;
+  color: #465b78;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.form-group input,
+.form-group select,
+.form-group textarea {
+  width: 100%;
+  padding: 12px 14px;
+  border: 1px solid #dce3ed;
+  border-radius: 8px;
+  background: #ffffff;
+  color: #344054;
+  font-family: Arial, sans-serif;
+  font-size: 14px;
+  outline: none;
+}
+
+.form-group input:focus,
+.form-group select:focus,
+.form-group textarea:focus {
+  border-color: #729bc8;
+  box-shadow: 0 0 0 3px rgba(56, 104, 158, 0.1);
+}
+
+.form-group textarea {
+  resize: vertical;
+}
+
+.inspection-form button {
+  padding: 13px 22px;
+  border: none;
+  border-radius: 8px;
+  background: #38689e;
+  color: #ffffff;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.inspection-form button:hover {
+  background: #2e5786;
+}
+
+.inspection-form button:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.success-message,
+.error-message,
+.message {
+  margin-bottom: 18px;
+  padding: 14px;
+  border-radius: 8px;
+  font-size: 14px;
+}
+
+.success-message {
+  background: #e5f5eb;
+  color: #318454;
+}
+
+.error-message {
+  background: #fde9e8;
+  color: #bd5550;
+}
+
+.message {
+  background: #ffffff;
+  color: #65748b;
+}
+
+@media (max-width: 600px) {
+  .inspection-form {
+    padding: 20px;
+  }
+}

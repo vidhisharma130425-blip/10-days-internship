@@ -1,0 +1,94 @@
+<section class="inspection-page">
+
+  <div class="page-heading">
+    <h1>New Inspection</h1>
+    <p>Record cleanliness and inspection details for a facility.</p>
+  </div>
+
+  <div *ngIf="loading" class="message">
+    Loading facilities...
+  </div>
+
+  <div *ngIf="successMessage" class="success-message">
+    {{ successMessage }}
+  </div>
+
+  <div *ngIf="errorMessage" class="error-message">
+    {{ errorMessage }}
+  </div>
+
+  <form
+    *ngIf="!loading"
+    class="inspection-form"
+    (ngSubmit)="submitInspection()">
+
+    <div class="form-group">
+      <label for="facility">Select Facility</label>
+      <select
+        id="facility"
+        name="facilityId"
+        [(ngModel)]="facilityId"
+        required>
+        <option [ngValue]="0" disabled>Select a facility</option>
+        <option
+          *ngFor="let facility of facilities"
+          [ngValue]="facility.id">
+          {{ facility.name }} - {{ facility.location }}
+        </option>
+      </select>
+    </div>
+
+    <div class="form-group">
+      <label for="inspector">Inspector Name</label>
+      <input
+        id="inspector"
+        type="text"
+        name="inspectorName"
+        [(ngModel)]="inspectorName"
+        placeholder="Enter inspector name"
+        required>
+    </div>
+
+    <div class="form-group">
+      <label for="date">Inspection Date</label>
+      <input
+        id="date"
+        type="date"
+        name="inspectionDate"
+        [(ngModel)]="inspectionDate"
+        required>
+    </div>
+
+    <div class="form-group">
+      <label for="score">
+        Cleanliness Score (1-10)
+      </label>
+      <input
+        id="score"
+        type="number"
+        name="cleanlinessScore"
+        [(ngModel)]="cleanlinessScore"
+        min="1"
+        max="10"
+        required>
+    </div>
+
+    <div class="form-group">
+      <label for="remarks">Inspection Remarks</label>
+      <textarea
+        id="remarks"
+        name="remarks"
+        [(ngModel)]="remarks"
+        rows="4"
+        placeholder="Enter inspection observations..."
+        required>
+      </textarea>
+    </div>
+
+    <button type="submit" [disabled]="submitting">
+      {{ submitting ? 'Submitting...' : 'Submit Inspection' }}
+    </button>
+
+  </form>
+
+</section>

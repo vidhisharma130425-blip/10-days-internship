@@ -1,0 +1,158 @@
+.details-page {
+  max-width: 850px;
+  margin: 0 auto;
+}
+
+.back-link {
+  display: inline-block;
+  margin-bottom: 22px;
+  color: #38689e;
+  text-decoration: none;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.back-link:hover {
+  text-decoration: underline;
+}
+
+.details-card {
+  padding: 30px;
+  background: #ffffff;
+  border: 1px solid #e5eaf1;
+  border-radius: 14px;
+  box-shadow: 0 4px 15px rgba(40, 60, 90, 0.05);
+}
+
+.details-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 20px;
+  padding-bottom: 25px;
+  border-bottom: 1px solid #edf0f5;
+}
+
+.facility-type {
+  color: #6483a8;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.details-header h1 {
+  margin: 10px 0 6px;
+  color: #344b70;
+  font-size: 26px;
+}
+
+.details-header p {
+  margin: 0;
+  color: #8995a7;
+}
+
+.status {
+  padding: 7px 13px;
+  border-radius: 20px;
+  font-size: 12px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.status.good {
+  background: #e5f5eb;
+  color: #318454;
+}
+
+.status.average {
+  background: #fff3d9;
+  color: #a87921;
+}
+
+.status.poor {
+  background: #fde9e8;
+  color: #bd5550;
+}
+
+.details-content {
+  padding: 25px 0;
+}
+
+.detail-item {
+  display: flex;
+  justify-content: space-between;
+  gap: 15px;
+  margin-bottom: 20px;
+  font-size: 14px;
+}
+
+.detail-item span {
+  color: #8995a7;
+}
+
+.detail-item strong {
+  color: #344b70;
+  text-align: right;
+}
+
+.score-bar {
+  height: 9px;
+  margin: 0 0 28px;
+  overflow: hidden;
+  background: #edf0f5;
+  border-radius: 10px;
+}
+
+.score-fill {
+  height: 100%;
+  border-radius: 10px;
+}
+
+.score-fill.good {
+  background: #71bd91;
+}
+
+.score-fill.average {
+  background: #e8bd62;
+}
+
+.score-fill.poor {
+  background: #df8580;
+}
+
+.inspection-button {
+  display: inline-block;
+  padding: 12px 18px;
+  background: #38689e;
+  color: #ffffff;
+  border-radius: 8px;
+  text-decoration: none;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.inspection-button:hover {
+  background: #2e5786;
+}
+
+.message,
+.error-message {
+  padding: 18px;
+  border-radius: 8px;
+  background: #ffffff;
+  color: #65748b;
+}
+
+.error-message {
+  color: #bd5550;
+  background: #fde9e8;
+}
+
+@media (max-width: 600px) {
+  .details-card {
+    padding: 20px;
+  }
+
+  .details-header {
+    flex-direction: column;
+  }
+}

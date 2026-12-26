@@ -1,0 +1,65 @@
+<section class="details-page">
+
+  <a routerLink="/facilities" class="back-link">← Back to Facilities</a>
+
+  <div *ngIf="loading" class="message">
+    Loading facility details...
+  </div>
+
+  <div *ngIf="errorMessage" class="error-message">
+    {{ errorMessage }}
+  </div>
+
+  <div *ngIf="facility as f" class="details-card">
+
+    <div class="details-header">
+      <div>
+        <span class="facility-type">{{ f.type }}</span>
+        <h1>{{ f.name }}</h1>
+        <p>{{ f.location }}</p>
+      </div>
+
+      <span class="status" [ngClass]="f.status.toLowerCase()">
+        {{ f.status }}
+      </span>
+    </div>
+
+    <div class="details-content">
+
+      <div class="detail-item">
+        <span>Cleanliness Score</span>
+        <strong>{{ f.cleanlinessScore }}/10</strong>
+      </div>
+
+      <div class="score-bar">
+        <div
+          class="score-fill"
+          [style.width.%]="f.cleanlinessScore * 10"
+          [ngClass]="f.status.toLowerCase()">
+        </div>
+      </div>
+
+      <div class="detail-item">
+        <span>Facility Type</span>
+        <strong>{{ f.type }}</strong>
+      </div>
+
+      <div class="detail-item">
+        <span>Location</span>
+        <strong>{{ f.location }}</strong>
+      </div>
+
+      <div class="detail-item">
+        <span>Last Inspection</span>
+        <strong>{{ f.lastInspection }}</strong>
+      </div>
+
+    </div>
+
+    <a routerLink="/inspection-form" class="inspection-button">
+      Create New Inspection
+    </a>
+
+  </div>
+
+</section>

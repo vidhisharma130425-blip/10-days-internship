@@ -1,0 +1,98 @@
+<section class="facilities-page">
+
+  <div class="page-heading">
+    <div>
+      <h1>Facilities</h1>
+      <p>View, search, filter and manage registered facilities.</p>
+    </div>
+    <span class="total-label">{{ filteredFacilities.length }} Facilities</span>
+  </div>
+
+  <div class="filter-card">
+
+    <div class="search-box">
+      <label>Search Facilities</label>
+      <input
+        type="text"
+        placeholder="Search by name, location or type..."
+        [(ngModel)]="searchText"
+        (ngModelChange)="applyFilters()"
+      />
+    </div>
+
+    <div class="filter-box">
+      <label>Filter by Status</label>
+      <select [(ngModel)]="selectedStatus" (ngModelChange)="applyFilters()">
+        <option value="All">All Statuses</option>
+        <option value="Good">Good</option>
+        <option value="Average">Average</option>
+        <option value="Poor">Poor</option>
+      </select>
+    </div>
+
+    <div class="filter-box">
+      <label>Sort By</label>
+      <select [(ngModel)]="sortBy" (ngModelChange)="applyFilters()">
+        <option value="name">Name (A-Z)</option>
+        <option value="score-high">Score (High to Low)</option>
+        <option value="score-low">Score (Low to High)</option>
+        <option value="recent">Recently Inspected</option>
+      </select>
+    </div>
+
+  </div>
+
+  <div *ngIf="loading" class="message">Loading facilities...</div>
+
+  <div *ngIf="errorMessage" class="error-message">
+    {{ errorMessage }}
+  </div>
+
+  <div class="facility-grid" *ngIf="!loading">
+
+    <div class="facility-card" *ngFor="let facility of filteredFacilities">
+
+      <div class="card-top">
+        <span class="facility-type">{{ facility.type }}</span>
+
+        <span class="status" [ngClass]="facility.status.toLowerCase()">
+          {{ facility.status }}
+        </span>
+      </div>
+
+      <h2>{{ facility.name }}</h2>
+
+      <p class="location">{{ facility.location }}</p>
+
+      <div class="score-section">
+        <div class="score-heading">
+          <span>Cleanliness Score</span>
+          <strong>{{ facility.cleanlinessScore }}/10</strong>
+        </div>
+
+        <div class="score-bar">
+          <div
+            class="score-fill"
+            [style.width.%]="facility.cleanlinessScore * 10"
+            [ngClass]="facility.status.toLowerCase()">
+          </div>
+        </div>
+      </div>
+
+      <div class="card-bottom">
+        <small>Last Inspection: {{ facility.lastInspection }}</small>
+
+        <a [routerLink]="['/facilities', facility.id]">
+          View Details →
+        </a>
+      </div>
+
+    </div>
+
+    <div *ngIf="filteredFacilities.length === 0" class="empty-message">
+      No facilities match your search or filter.
+    </div>
+
+  </div>
+
+</section>

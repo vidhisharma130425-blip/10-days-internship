@@ -1,0 +1,37 @@
+<div class="app-container">
+
+  <header class="navbar">
+    <div class="brand">
+      <span class="brand-icon">FI</span>
+      <span>Facility Inspector</span>
+    </div>
+
+    <nav>
+      <a routerLink="/" routerLinkActive="active"
+         [routerLinkActiveOptions]="{ exact: true }">
+        Dashboard
+      </a>
+
+      <a routerLink="/facilities" routerLinkActive="active">
+        Facilities
+      </a>
+
+      <a routerLink="/inspection-form" routerLinkActive="active">
+        New Inspection
+      </a>
+
+      <a routerLink="/inspection-history" routerLinkActive="active">
+        Inspection History
+      </a>
+    </nav>
+  </header>
+
+  <main class="page-container">
+    <router-outlet></router-outlet>
+  </main>
+
+  <footer>
+    Facility Inspection Management System
+  </footer>
+
+</div>

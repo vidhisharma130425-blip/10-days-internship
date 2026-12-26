@@ -5,3 +5,11 @@ employees.json
 __pycache__/
 *.pyc
 **/.venv/
+# Node.js dependencies
+**/node_modules/
+
+# Build output
+**/dist/
+
+# Angular cache
+**/.angular/

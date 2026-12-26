@@ -1,0 +1,70 @@
+<section class="history-page">
+
+  <div class="page-heading">
+    <div>
+      <h1>Inspection History</h1>
+      <p>View all previously submitted facility inspections.</p>
+    </div>
+
+    <span class="total-label">
+      {{ inspections.length }} Records
+    </span>
+  </div>
+
+  <div *ngIf="loading" class="message">
+    Loading inspection history...
+  </div>
+
+  <div *ngIf="errorMessage" class="error-message">
+    {{ errorMessage }}
+  </div>
+
+  <div class="history-card" *ngIf="!loading && inspections.length > 0">
+
+    <div class="table-wrapper">
+      <table>
+        <thead>
+          <tr>
+            <th>Facility</th>
+            <th>Inspector</th>
+            <th>Date</th>
+            <th>Score</th>
+            <th>Remarks</th>
+            <th>Status</th>
+          </tr>
+        </thead>
+
+        <tbody>
+          <tr *ngFor="let inspection of inspections">
+            <td>{{ inspection.facilityName }}</td>
+            <td>{{ inspection.inspectorName }}</td>
+            <td>{{ inspection.inspectionDate }}</td>
+            <td>{{ inspection.cleanlinessScore }}/10</td>
+            <td>{{ inspection.remarks }}</td>
+            <td>
+              <span
+                class="status"
+                [ngClass]="
+                  inspection.status === 'Passed'
+                    ? 'good'
+                    : inspection.status === 'Failed'
+                    ? 'poor'
+                    : 'average'
+                ">
+                {{ inspection.status }}
+              </span>
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+  </div>
+
+  <div
+    *ngIf="!loading && inspections.length === 0 && !errorMessage"
+    class="empty-message">
+    No inspection records available yet.
+  </div>
+
+</section>
