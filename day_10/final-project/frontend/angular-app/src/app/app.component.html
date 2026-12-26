@@ -1,0 +1,202 @@
+<header class="topbar">
+  <div class="topbar-inner">
+    <div>
+      <span class="eyebrow">Angular Module • Shared Express + MySQL API</span>
+      <h1>Inspection Management</h1>
+    </div>
+    <button type="button" class="btn btn-secondary" (click)="loadData()" [disabled]="loading()">
+      {{ loading() ? 'Refreshing...' : 'Refresh Data' }}
+    </button>
+  </div>
+</header>
+
+<main class="container">
+  @if (successMessage()) {
+    <div class="alert alert--success" role="status">
+      <span>{{ successMessage() }}</span>
+      <button type="button" class="alert-close" (click)="successMessage.set(null)" aria-label="Dismiss">×</button>
+    </div>
+  }
+
+  @if (errorMessage()) {
+    <div class="alert alert--error" role="alert">
+      <span>{{ errorMessage() }}</span>
+      <button type="button" class="alert-close" (click)="errorMessage.set(null)" aria-label="Dismiss">×</button>
+    </div>
+  }
+
+  <div class="layout-grid">
+    <!-- Inspection Submission Form -->
+    <section class="card">
+      <div class="card-header">
+        <h2>Submit Inspection</h2>
+        <p class="subtitle">Record a cleanliness check directly into MySQL</p>
+      </div>
+      <div class="card-body">
+        <form [formGroup]="inspectionForm" (ngSubmit)="onSubmit()" novalidate class="form-stack">
+          <div class="form-field">
+            <label for="ng-facility">Facility <span class="required">*</span></label>
+            <select id="ng-facility" formControlName="facility_id" [disabled]="facilities().length === 0">
+              @if (facilities().length === 0) {
+                <option value="">No facilities available</option>
+              }
+              @for (facility of facilities(); track facility.id) {
+                <option [value]="facility.id">{{ facility.name }} ({{ facility.type }})</option>
+              }
+            </select>
+            @if (inspectionForm.controls.facility_id.touched && inspectionForm.controls.facility_id.invalid) {
+              <span class="error-text">Please select a facility.</span>
+            }
+          </div>
+
+          <div class="form-field">
+            <label for="ng-inspector">Inspector Name <span class="required">*</span></label>
+            <input
+              id="ng-inspector"
+              type="text"
+              formControlName="inspector_name"
+              placeholder="e.g., Arjun Rao"
+              maxlength="100"
+            />
+            @if (inspectionForm.controls.inspector_name.touched && inspectionForm.controls.inspector_name.hasError('required')) {
+              <span class="error-text">Inspector name is required.</span>
+            }
+          </div>
+
+          <div class="form-field">
+            <label for="ng-date">Inspection Date <span class="required">*</span></label>
+            <input id="ng-date" type="date" formControlName="inspection_date" />
+            @if (inspectionForm.controls.inspection_date.touched && inspectionForm.controls.inspection_date.invalid) {
+              <span class="error-text">Please provide a valid inspection date.</span>
+            }
+          </div>
+
+          <div class="form-field">
+            <label for="ng-score">Cleanliness Score (1–10) <span class="required">*</span></label>
+            <input
+              id="ng-score"
+              type="number"
+              min="1"
+              max="10"
+              step="1"
+              formControlName="cleanliness_score"
+            />
+            @if (inspectionForm.controls.cleanliness_score.touched && inspectionForm.controls.cleanliness_score.invalid) {
+              <span class="error-text">Enter a whole number between 1 and 10.</span>
+            }
+            <div class="score-preview">
+              <span>Automatic inspection status</span>
+              @if (predictedStatus()) {
+                <span [class]="getBadgeClass(predictedStatus()!)">{{ predictedStatus() }}</span>
+              } @else {
+                <span class="muted">Enter 1–10</span>
+              }
+            </div>
+          </div>
+
+          <div class="form-field">
+            <label for="ng-remarks">Remarks</label>
+            <textarea
+              id="ng-remarks"
+              formControlName="remarks"
+              rows="3"
+              maxlength="1000"
+              placeholder="Notes on cleanliness, maintenance, or follow-up actions..."
+            ></textarea>
+          </div>
+
+          <button
+            type="submit"
+            class="btn btn-primary"
+            [disabled]="submitting() || facilities().length === 0"
+          >
+            {{ submitting() ? 'Submitting...' : 'Submit Inspection' }}
+          </button>
+        </form>
+      </div>
+    </section>
+
+    <div class="right-column">
+      <!-- Available Facilities -->
+      <section class="card">
+        <div class="card-header">
+          <h2>Available Facilities ({{ facilities().length }})</h2>
+          <p class="subtitle">Fetched live from <code>GET /api/facilities</code></p>
+        </div>
+        @if (loading()) {
+          <div class="state-box">Loading facilities...</div>
+        } @else if (facilities().length === 0) {
+          <div class="state-box">No facilities found. Add facilities via the React dashboard first.</div>
+        } @else {
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Name</th>
+                  <th>Location</th>
+                  <th>Type</th>
+                  <th>Score</th>
+                  <th>Status</th>
+                </tr>
+              </thead>
+              <tbody>
+                @for (facility of facilities(); track facility.id) {
+                  <tr>
+                    <td class="primary-cell">{{ facility.name }}</td>
+                    <td>{{ facility.location }}</td>
+                    <td>{{ facility.type }}</td>
+                    <td>{{ facility.cleanliness_score !== null ? facility.cleanliness_score + '/10' : '—' }}</td>
+                    <td><span [class]="getBadgeClass(facility.cleanliness_status)">{{ facility.cleanliness_status }}</span></td>
+                  </tr>
+                }
+              </tbody>
+            </table>
+          </div>
+        }
+      </section>
+
+      <!-- Recorded Inspections -->
+      <section class="card">
+        <div class="card-header">
+          <h2>Inspection Records ({{ inspections().length }})</h2>
+          <p class="subtitle">Fetched live from <code>GET /api/inspections</code></p>
+        </div>
+        @if (loading()) {
+          <div class="state-box">Loading inspections...</div>
+        } @else if (inspections().length === 0) {
+          <div class="state-box">No inspections recorded yet.</div>
+        } @else {
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Facility</th>
+                  <th>Inspector</th>
+                  <th>Date</th>
+                  <th>Score</th>
+                  <th>Status</th>
+                  <th>Remarks</th>
+                </tr>
+              </thead>
+              <tbody>
+                @for (item of inspections(); track item.id) {
+                  <tr>
+                    <td>
+                      <div class="primary-cell">{{ item.facility_name }}</div>
+                      <div class="secondary-cell">{{ item.facility_type }}</div>
+                    </td>
+                    <td>{{ item.inspector_name }}</td>
+                    <td class="nowrap">{{ formatDate(item.inspection_date) }}</td>
+                    <td><strong>{{ item.cleanliness_score }}/10</strong></td>
+                    <td><span [class]="getBadgeClass(item.status)">{{ item.status }}</span></td>
+                    <td class="remarks-cell">{{ item.remarks || '—' }}</td>
+                  </tr>
+                }
+              </tbody>
+            </table>
+          </div>
+        }
+      </section>
+    </div>
+  </div>
+</main>

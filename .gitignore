@@ -12,4 +12,5 @@ __pycache__/
 **/dist/
 
 # Angular cache
-**/.angular/
+**/.angular/day_10/final-project/backend/.env
+*.tsbuildinfo
