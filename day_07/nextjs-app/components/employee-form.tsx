@@ -1,0 +1,23 @@
+'use client';
+
+import Link from 'next/link';
+import { useRouter } from 'next/navigation';
+import { FormEvent, useState } from 'react';
+import { createEmployee, updateEmployee } from '@/lib/api';
+import type { Employee, EmployeeDraft } from '@/lib/types';
+
+const blank: EmployeeDraft = { name: '', role: '', department: '', email: '', location: '', type: 'Full-time', status: 'Active', joined: new Date().toISOString().slice(0, 10), salary: 0, bio: '' };
+
+export function EmployeeForm({ employee }: { employee?: Employee }) {
+  const router = useRouter();
+  const [form, setForm] = useState<EmployeeDraft>(employee ?? blank);
+  const [error, setError] = useState('');
+  const [saving, setSaving] = useState(false);
+  const isEditing = Boolean(employee);
+  const setField = (field: keyof EmployeeDraft, value: string | number) => setForm((current) => ({ ...current, [field]: value }));
+  const submit = async (event: FormEvent) => { event.preventDefault(); setError(''); setSaving(true); try { const saved = isEditing ? await updateEmployee(employee!.id, form) : await createEmployee(form); router.push(`/employees/${saved.id}`); router.refresh(); } catch (caught) { setError(caught instanceof Error ? caught.message : 'Could not save employee.'); } finally { setSaving(false); } };
+
+  return <main className="form-page"><div className="detail-topbar"><Link className="back-link" href={employee ? `/employees/${employee.id}` : '/employees'}>← Cancel</Link><span className="live-status"><span className="status-dot" /> {isEditing ? 'Edit profile' : 'New profile'}</span></div><div className="form-heading"><p className="eyebrow">People operations</p><h1>{isEditing ? 'Edit employee' : 'Add a new employee'}<span className="orange-dot">.</span></h1><p>Keep the directory current with a clear, useful profile.</p></div><form className="employee-form" onSubmit={submit}><div className="form-section"><div><p className="eyebrow">Profile</p><h2>Basic information</h2></div><div className="form-fields"><Field label="Full name" required><input required value={form.name} onChange={(event) => setField('name', event.target.value)} placeholder="e.g. Priya Shah" /></Field><Field label="Role" required><input required value={form.role} onChange={(event) => setField('role', event.target.value)} placeholder="e.g. Product Manager" /></Field><Field label="Department" required><input required value={form.department} onChange={(event) => setField('department', event.target.value)} placeholder="e.g. Product" /></Field><Field label="Email" required><input required type="email" value={form.email} onChange={(event) => setField('email', event.target.value)} placeholder="name@vidhi.dev" /></Field><Field label="Location" required><input required value={form.location} onChange={(event) => setField('location', event.target.value)} placeholder="e.g. Bengaluru, IN" /></Field><Field label="Joined" required><input required type="date" value={form.joined} onChange={(event) => setField('joined', event.target.value)} /></Field></div></div><div className="form-section"><div><p className="eyebrow">Work details</p><h2>Role and status</h2></div><div className="form-fields"><Field label="Employment type"><select value={form.type} onChange={(event) => setField('type', event.target.value)}><option>Full-time</option><option>Part-time</option><option>Contract</option><option>Intern</option></select></Field><Field label="Status"><select value={form.status} onChange={(event) => setField('status', event.target.value)}><option>Active</option><option>On leave</option><option>Inactive</option></select></Field><Field label="Annual salary (INR)"><input required min="0" type="number" value={form.salary} onChange={(event) => setField('salary', Number(event.target.value))} /></Field><Field label="Short bio" full><textarea rows={4} maxLength={280} value={form.bio ?? ''} onChange={(event) => setField('bio', event.target.value)} placeholder="What does this person bring to the team?" /></Field></div></div>{error && <p className="form-error" role="alert">{error}</p>}<div className="form-actions"><Link className="button button-light" href={employee ? `/employees/${employee.id}` : '/employees'}>Cancel</Link><button className="button button-dark" disabled={saving}>{saving ? 'Saving…' : isEditing ? 'Save changes' : 'Create employee'}</button></div></form></main>;
+}
+
+function Field({ label, required, full, children }: { label: string; required?: boolean; full?: boolean; children: React.ReactNode }) { return <label className={`form-field ${full ? 'form-field-full' : ''}`}><span>{label}{required && <b> *</b>}</span>{children}</label>; }
